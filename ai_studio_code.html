@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday, My Dearest!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* Global Styles & Variables */
+        :root {
+            --dark-bg-primary: #121212;
+            --dark-bg-secondary: #1a1a1a;
+            --text-light: #e0e0e0;
+            --text-accent: #ffb74d; /* Warm orange for highlights */
+            --accent-color-1: #9c27b0; /* Deep Purple */
+            --accent-color-2: #e91e63; /* Pink */
+            --gradient-1: linear-gradient(135deg, var(--accent-color-1) 0%, var(--accent-color-2) 100%);
+            --font-primary: 'Montserrat', sans-serif;
+            --font-display: 'Playfair Display', serif;
+            --border-radius-large: 15px;
+            --spacing-unit: 1rem;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-primary);
+            background-color: var(--dark-bg-primary);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            animation: fadeIn 1s ease-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Utility Classes */
+        .hidden {
+            display: none !important;
+        }
+        .text-center {
+            text-align: center;
+        }
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 1s ease-out forwards;
+            animation-delay: var(--animation-delay, 0s);
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Section Styling */
+        .section {
+            min-height: 100vh;
+            width: 100vw;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+            background-color: var(--dark-bg-primary);
+            transition: background-color 0.8s ease-in-out;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.4);
+        }
+
+        .section h1, .section h2 {
+            font-family: var(--font-display);
+            margin-bottom: 1rem;
+            text-align: center;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            line-height: 1.2;
+            text-shadow: none; /* Remove text shadow for gradient text */
+        }
+
+        .section h1 {
+            font-size: clamp(3rem, 8vw, 6rem);
+            margin-bottom: 1.5rem;
+        }
+        .section h2 {
+            font-size: clamp(2rem, 6vw, 4rem);
+            margin-bottom: 1rem;
+        }
+        .section p {
+            font-size: clamp(1rem, 2.5vw, 1.3rem);
+            max-width: 800px;
+            text-align: center;
+            margin-bottom: 1.5rem;
+            color: var(--text-light);
+        }
+        .section .message {
+            max-width: 900px;
+            padding: 2.5rem;
+            background-color: var(--dark-bg-secondary);
+            border-radius: var(--border-radius-large);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), inset 0 0 15px rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transform: scale(0.9);
+            opacity: 0;
+            animation: popIn 0.8s ease-out forwards;
+            animation-delay: var(--animation-delay, 0s);
+        }
+
+        @keyframes popIn {
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+
+        /* Buttons */
+        .btn {
+            background: var(--gradient-1);
+            color: var(--text-light);
+            border: none;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-size: clamp(1rem, 2.5vw, 1.2rem);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: 0.5s;
+            z-index: -1;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.6);
+            filter: brightness(1.1);
+        }
+
+        /* Specific Section Styles */
+        #landing {
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%"><defs><radialGradient id="g" cx="50%" cy="50%" r="75%"><stop offset="0%" stop-color="%239c27b0" stop-opacity="0.1"/><stop offset="100%" stop-color="%23121212" stop-opacity="1"/></radialGradient></defs><rect width="100%" height="100%" fill="url(%23g)"/></svg>');
+            background-size: cover;
+            background-position: center;
+        }
+
+        #landing h1 {
+            font-size: clamp(4rem, 10vw, 8rem);
+            margin-bottom: 2rem;
+            animation: pulse 2s infinite alternate;
+        }
+
+        @keyframes pulse {
+            from { transform: scale(1); opacity: 1; }
+            to { transform: scale(1.05); opacity: 0.9; }
+        }
+
+        #greeting .message {
+            max-width: 700px;
+            min-height: 200px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        #greeting .message p {
+            margin-bottom: 0;
+            font-size: clamp(1.1rem, 3vw, 1.4rem);
+            opacity: 0;
+            transform: translateY(10px);
+            animation: fadeInUp 0.8s ease-out forwards;
+            animation-delay: var(--animation-delay, 0s);
+        }
+
+        #memories .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            width: 100%;
+            margin-top: 2rem;
+        }
+
+        #memories .card {
+            background-color: var(--dark-bg-secondary);
+            border-radius: var(--border-radius-large);
+            padding: 1.5rem;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            opacity: 0;
+            transform: scale(0.9);
+            animation: popIn 0.7s ease-out forwards;
+            animation-delay: var(--animation-delay, 0s);
+        }
+
+        #memories .card:hover {
+            transform: translateY(-10px) scale(1.03);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+        }
+
+        #memories .card h3 {
+            color: var(--text-accent);
+            font-family: var(--font-display);
+            margin-bottom: 0.8rem;
+            font-size: clamp(1.4rem, 3.5vw, 1.8rem);
+            text-align: center;
+        }
+
+        #memories .card p {
+            font-size: clamp(0.9rem, 2vw, 1.1rem);
+            margin-bottom: 0;
+        }
+
+        #finale h2 {
+            font-size: clamp(2.5rem, 7vw, 5rem);
+        }
+
+        #finale .final-message {
+            font-size: clamp(1.3rem, 3.5vw, 1.8rem);
+            font-weight: 600;
+            margin-top: 2rem;
+            background: linear-gradient(90deg, var(--text-accent), var(--accent-color-2));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: none;
+            line-height: 1.4;
+        }
+
+        /* Confetti Effect */
+        .confetti-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 1000;
+        }
+
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: var(--accent-color-1);
+            border-radius: 50%;
+            animation: fall 5s linear infinite;
+            opacity: 0;
+        }
+        .confetti:nth-child(2n) { background-color: var(--accent-color-2); border-radius: 0; }
+        .confetti:nth-child(3n) { background-color: var(--text-accent); }
+        .confetti:nth-child(4n) { background-color: #4CAF50; } /* Green */
+        .confetti:nth-child(5n) { background-color: #2196F3; } /* Blue */
+
+
+        @keyframes fall {
+            0% { transform: translateY(-100px) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 768px) {
+            .section {
+                padding: 1rem;
+            }
+            .section h1 {
+                font-size: clamp(2.5rem, 10vw, 5rem);
+            }
+            .section h2 {
+                font-size: clamp(1.8rem, 8vw, 3rem);
+            }
+            .section p {
+                font-size: clamp(0.9rem, 3vw, 1.2rem);
+            }
+            #memories .card-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Section 1: Landing Page -->
+    <div id="landing" class="section">
+        <h1 class="fade-in-up" style="--animation-delay: 0.2s;">Happy Birthday!</h1>
+        <p class="fade-in-up" style="--animation-delay: 0.7s;">Click to uncover your special surprise...</p>
+        <button id="startButton" class="btn fade-in-up" style="--animation-delay: 1.2s;">Let's Begin!</button>
+    </div>
+
+    <!-- Section 2: Initial Greeting -->
+    <div id="greeting" class="section hidden">
+        <div class="message fade-in-up">
+            <p style="--animation-delay: 0.3s;">My Dearest <span style="color: var(--text-accent); font-weight: 700;">[Recipient's Name]</span>,</p>
+            <p style="--animation-delay: 0.8s;">Today marks another year of your incredible journey, and I wanted to make this moment truly special for you.</p>
+            <p style="--animation-delay: 1.3s;">Get ready for a little trip down memory lane and a heartfelt message just for you.</p>
+            <button id="continueToMessage" class="btn" style="margin-top: 1.5rem;">Continue</button>
+        </div>
+    </div>
+
+    <!-- Section 3: The Main Message -->
+    <div id="mainMessage" class="section hidden">
+        <h2 class="fade-in-up">A Message From My Heart...</h2>
+        <div class="message fade-in-up" style="--animation-delay: 0.5s;">
+            <p style="--animation-delay: 0.2s;">From the moment I met you, my world gained a brighter glow. You possess a rare blend of kindness, strength, and an infectious spirit that lights up every room you enter.</p>
+            <p style="--animation-delay: 0.7s;">Every shared laugh, every quiet moment, every challenge we've faced together has only deepened my admiration for the person you are. You inspire me in ways words can barely capture.</p>
+            <p style="--animation-delay: 1.2s;">On your birthday, I wish for you all the happiness, love, and success you so genuinely deserve. May this year be filled with dreams realized, new adventures, and endless joy.</p>
+            <p style="--animation-delay: 1.7s;">Thank you for being you. Thank you for being in my life.</p>
+            <button id="continueToMemories" class="btn" style="margin-top: 1.5rem;">Next: Our Special Moments</button>
+        </div>
+    </div>
+
+    <!-- Section 4: Memories/Qualities -->
+    <div id="memories" class="section hidden">
+        <h2 class="fade-in-up">Remember When... & Why You're Amazing!</h2>
+        <div class="card-grid">
+            <div class="card" style="--animation-delay: 0.3s;">
+                <h3>Your Smile</h3>
+                <p>That radiant smile of yours can brighten even the cloudiest days. It's truly captivating.</p>
+            </div>
+            <div class="card" style="--animation-delay: 0.6s;">
+                <h3>Your Strength</h3>
+                <p>Through every challenge, you face the world with incredible resilience and grace. It's truly inspiring.</p>
+            </div>
+            <div class="card" style="--animation-delay: 0.9s;">
+                <h3>Our Laughter</h3>
+                <p>The countless times we've laughed until our sides hurt are treasures I'll cherish forever.</p>
+            </div>
+            <div class="card" style="--animation-delay: 1.2s;">
+                <h3>Your Kindness</h3>
+                <p>Your empathy and genuine care for others are qualities that make you truly beautiful, inside and out.</p>
+            </div>
+        </div>
+        <button id="revealGiftButton" class="btn fade-in-up" style="margin-top: 3rem; --animation-delay: 1.5s;">Ready for Your Gift?</button>
+    </div>
+
+    <!-- Section 5: The Grand Finale (Gift Reveal) -->
+    <div id="finale" class="section hidden">
+        <div class="confetti-container"></div> <!-- Confetti will be added here by JS -->
+        <h2 class="fade-in-up" style="--animation-delay: 0.3s;">🎉 SURPRISE! 🎉</h2>
+        <p class="final-message fade-in-up" style="--animation-delay: 0.8s;">
+            May your day be as extraordinary and wonderful as you are. <br>
+            Sending you all my love, today and always.
+        </p>
+        <p class="final-message fade-in-up" style="font-size: clamp(1.1rem, 3vw, 1.5rem); margin-top: 3rem; --animation-delay: 1.3s;">
+            Happy Birthday, my darling!
+        </p>
+        <p class="fade-in-up" style="--animation-delay: 1.8s; margin-top: 2rem; color: var(--text-accent); font-weight: 700;">
+            With all my heart, <br> [Your Name]
+        </p>
+    </div>
+
+    <script>
+        const sections = ['landing', 'greeting', 'mainMessage', 'memories', 'finale'];
+        let currentSectionIndex = 0;
+
+        function showSection(index) {
+            sections.forEach((id, i) => {
+                const section = document.getElementById(id);
+                if (i === index) {
+                    section.classList.remove('hidden');
+                    section.querySelectorAll('.fade-in-up, .pop-in').forEach(el => {
+                        el.style.animation = 'none'; // Reset animation
+                        void el.offsetWidth; // Trigger reflow
+                        el.style.animation = ''; // Reapply animation
+                    });
+                    document.body.style.backgroundColor = getComputedStyle(section).backgroundColor;
+                } else {
+                    section.classList.add('hidden');
+                }
+            });
+            currentSectionIndex = index;
+        }
+
+        // Initial load
+        document.addEventListener('DOMContentLoaded', () => {
+            showSection(0);
+        });
+
+        // Navigation
+        document.getElementById('startButton').addEventListener('click', () => {
+            showSection(1);
+        });
+
+        document.getElementById('continueToMessage').addEventListener('click', () => {
+            showSection(2);
+        });
+
+        document.getElementById('continueToMemories').addEventListener('click', () => {
+            showSection(3);
+        });
+
+        document.getElementById('revealGiftButton').addEventListener('click', () => {
+            showSection(4);
+            triggerConfetti();
+        });
+
+
+        // Confetti Effect
+        function triggerConfetti() {
+            const confettiContainer = document.querySelector('.confetti-container');
+            const colors = ['var(--accent-color-1)', 'var(--accent-color-2)', 'var(--text-accent)', '#4CAF50', '#2196F3'];
+            const numberOfConfetti = 100;
+
+            for (let i = 0; i < numberOfConfetti; i++) {
+                const confetti = document.createElement('div');
+                confetti.classList.add('confetti');
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.animationDuration = Math.random() * 3 + 2 + 's'; // 2-5 seconds
+                confetti.style.animationDelay = Math.random() * 2 + 's'; // 0-2 seconds delay
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.opacity = '0'; // Start invisible
+                confetti.style.animationIterationCount = '1'; // Play once
+                confetti.addEventListener('animationend', () => confetti.remove()); // Remove after animation
+                confettiContainer.appendChild(confetti);
+
+                // Re-trigger animation properties for fade in and fall
+                setTimeout(() => {
+                    confetti.style.opacity = '1';
+                    confetti.style.transform = `translateY(${Math.random() * 100 - 50}px) rotate(${Math.random() * 360}deg)`;
